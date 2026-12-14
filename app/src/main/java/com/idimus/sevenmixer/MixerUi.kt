@@ -212,6 +212,21 @@ fun ProfileCard() {
     }
 }
 
+/** Stands in for the sliders where the profile in use is switched off: they would change nothing. */
+@Composable
+fun ProfileOffCard() {
+    val p = Mixer.active
+    Card {
+        Row(Modifier.fillMaxWidth().clickable { Mixer.setEnabled(p, true) }.padding(horizontal = 20.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.profile_off, stringResource(p.label)), color = SevenColors.text(), fontSize = 16.sp,
+                modifier = Modifier.weight(1f))
+            Switch(false, { Mixer.setEnabled(p, it) },
+                colors = SwitchDefaults.colors(checkedTrackColor = SevenColors.accent, checkedThumbColor = SevenColors.onAccent))
+        }
+    }
+}
+
 /** Main screen: apps with a player (paused ones marked), then controlled apps that are quiet now. */
 @Composable
 fun ChannelCards() {

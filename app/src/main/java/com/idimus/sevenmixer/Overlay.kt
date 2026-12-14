@@ -48,7 +48,7 @@ class VolumeKeyService : AccessibilityService() {
 
     override fun onKeyEvent(event: KeyEvent): Boolean {
         val volumeKey = event.keyCode == KeyEvent.KEYCODE_VOLUME_UP || event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
-        if (volumeKey && event.action == KeyEvent.ACTION_DOWN && Mixer.keysPanel) overlay?.show()
+        if (volumeKey && event.action == KeyEvent.ACTION_DOWN && Mixer.keysPanel && Mixer.active in Mixer.enabled) overlay?.show()
         return false
     }
 

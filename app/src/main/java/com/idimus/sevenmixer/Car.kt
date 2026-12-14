@@ -60,6 +60,14 @@ class ChannelsScreen(ctx: CarContext) : Screen(ctx) {
             return MessageTemplate.Builder(carContext.getString(R.string.car_not_running))
                 .setTitle(carContext.getString(R.string.app_name)).setHeaderAction(Action.APP_ICON).build()
         }
+        val p = Mixer.active
+        if (p !in Mixer.enabled) {
+            return MessageTemplate.Builder(carContext.getString(R.string.profile_off, carContext.getString(p.label)))
+                .setTitle(carContext.getString(R.string.app_name)).setHeaderAction(Action.APP_ICON)
+                .addAction(Action.Builder().setTitle(carContext.getString(R.string.profile_turn_on))
+                    .setOnClickListener { Mixer.setEnabled(p, true); invalidate() }.build())
+                .build()
+        }
         val list = ItemList.Builder()
         // Paused apps left alone are clutter while driving.
         val channels = Mixer.channels.filter { it.playing || it.controlled || it.key == Mixer.NAV }

@@ -58,7 +58,8 @@ class PanelActivity : ComponentActivity() {
                     ) {
                         StatusCard()
                         Header(R.string.app_name)
-                        Card {
+                        if (Mixer.active !in Mixer.enabled) ProfileOffCard()
+                        else Card {
                             val shown = Mixer.channels.take(8)
                             if (shown.isEmpty()) Text(stringResource(R.string.nothing_playing), color = SevenColors.secondaryText(),
                                 fontSize = 15.sp, modifier = Modifier.padding(20.dp))

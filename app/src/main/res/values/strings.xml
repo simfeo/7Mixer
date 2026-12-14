@@ -17,6 +17,8 @@
     <string name="profile_car">Car</string>
     <string name="profile_on">Change volumes on %1$s</string>
     <string name="profile_in_use">Sound plays here now.</string>
+    <string name="profile_off">7Mixer is off for %1$s.</string>
+    <string name="profile_turn_on">Turn on</string>
     <string name="profile_not_in_use">Not in use now. Changes apply when sound plays here.</string>
     <string name="open_app">Open 7Mixer</string>
 
