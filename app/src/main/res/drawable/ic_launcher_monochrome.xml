@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon layer: Android tints it, so only shapes matter. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M35,29h4v3h-4zM40,29h4v3h-4zM45,29h4v3h-4zM50,29h4v3h-4zM55,29h4v3h-4zM60,29h4v3h-4zM65,29h4v3h-4z" android:fillColor="#FFFFFFFF" />
+    <path android:pathData="M38,40V76M46,40V76M54,40V76M62,40V76M70,40V76" android:strokeColor="#80FFFFFF"
+        android:strokeWidth="1.6" android:strokeLineCap="round" />
+    <path android:pathData="M34,45h8v6h-8zM42,54h8v6h-8zM50,60h8v6h-8zM58,53h8v6h-8zM66,43h8v6h-8z" android:fillColor="#FFFFFFFF" />
+</vector>

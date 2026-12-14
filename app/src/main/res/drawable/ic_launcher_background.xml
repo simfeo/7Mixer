@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Dark console panel with faint brushed-metal edges. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp"
@@ -6,10 +7,11 @@
     <path android:pathData="M0,0H108V108H0Z">
         <aapt:attr name="android:fillColor">
             <gradient android:type="linear" android:startX="0" android:startY="0"
-                android:endX="108" android:endY="108">
-                <item android:offset="0" android:color="#FF5A9BFF" />
-                <item android:offset="1" android:color="#FF2F6BE0" />
+                android:endX="0" android:endY="108">
+                <item android:offset="0" android:color="#FF34343A" />
+                <item android:offset="1" android:color="#FF151518" />
             </gradient>
         </aapt:attr>
     </path>
+    <path android:pathData="M0,22H108M0,86H108" android:strokeColor="#0FFFFFFF" android:strokeWidth="1" />
 </vector>
