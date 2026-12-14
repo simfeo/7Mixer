@@ -5,9 +5,19 @@
     <string name="navigation_voice">Navigation voice</string>
 
     <string name="playing_now">Playing now</string>
-    <string name="not_playing">Saved, not playing</string>
+    <string name="not_playing">Controlled, not playing</string>
     <string name="nothing_playing">Nothing is playing. Start music or navigation and it appears here.</string>
-    <string name="forget">Forget</string>
+    <string name="control">Control %1$s</string>
+    <string name="paused">%1$s (paused)</string>
+
+    <string name="profile">Profile</string>
+    <string name="profile_speaker">Phone</string>
+    <string name="profile_headphones">Wired</string>
+    <string name="profile_bluetooth">Bluetooth</string>
+    <string name="profile_car">Car</string>
+    <string name="profile_on">Change volumes on %1$s</string>
+    <string name="profile_in_use">Sound plays here now.</string>
+    <string name="profile_not_in_use">Not in use now. Changes apply when sound plays here.</string>
     <string name="open_app">Open 7Mixer</string>
 
     <string name="state_connecting">Starting the mixer...</string>

@@ -12,9 +12,8 @@ import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -35,7 +34,6 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import kotlin.math.min
 
 /**
  * Shows the mixer card when a volume key is pressed. The key is never consumed, so the system
@@ -115,16 +113,16 @@ private class VolumeOverlay(private val service: AccessibilityService) : Lifecyc
 
     private fun params(): WindowManager.LayoutParams {
         val density = service.resources.displayMetrics.density
-        val width = min(service.resources.displayMetrics.widthPixels - (32 * density).toInt(), (420 * density).toInt())
         return WindowManager.LayoutParams(
-            width, WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
                 WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
             PixelFormat.TRANSLUCENT,
         ).apply {
-            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            y = (48 * density).toInt()
+            // Pixel's volume bar sits at the right edge, mid-height: stand just left of it.
+            gravity = Gravity.END or Gravity.CENTER_VERTICAL
+            x = (84 * density).toInt()
         }
     }
 
@@ -136,7 +134,7 @@ private fun OverlayCard(onTouch: () -> Unit) {
     PollWhileVisible()
     val shape = RoundedCornerShape(26.dp)
     Column(
-        Modifier.padding(8.dp).fillMaxWidth().shadow(8.dp, shape).clip(shape).background(SevenColors.card())
+        Modifier.padding(8.dp).shadow(8.dp, shape).clip(shape).background(SevenColors.card())
             // Watches every touch before the sliders take it, to keep the card open while in use.
             .pointerInput(Unit) {
                 awaitPointerEventScope {
@@ -149,13 +147,12 @@ private fun OverlayCard(onTouch: () -> Unit) {
     ) {
         if (Mixer.state != Mixer.State.Running) {
             Text(stringResource(R.string.overlay_not_running), color = SevenColors.secondaryText(), fontSize = 15.sp,
-                modifier = Modifier.padding(20.dp))
+                modifier = Modifier.width(220.dp).padding(20.dp))
             return@Column
         }
-        val shown = Mixer.channels.take(4)
+        val shown = Mixer.channels.filter { it.live }.ifEmpty { Mixer.channels }.take(4)
         if (shown.isEmpty()) Text(stringResource(R.string.nothing_playing), color = SevenColors.secondaryText(), fontSize = 15.sp,
-            modifier = Modifier.padding(20.dp))
-        shown.forEach { ChannelRow(it, null) }
-        Spacer(Modifier.height(8.dp))
+            modifier = Modifier.width(220.dp).padding(20.dp))
+        Row(Modifier.padding(horizontal = 6.dp, vertical = 14.dp)) { shown.forEach { VerticalChannel(it) } }
     }
 }

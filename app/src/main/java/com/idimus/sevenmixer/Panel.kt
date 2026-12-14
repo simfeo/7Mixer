@@ -62,7 +62,7 @@ class PanelActivity : ComponentActivity() {
                             val shown = Mixer.channels.take(8)
                             if (shown.isEmpty()) Text(stringResource(R.string.nothing_playing), color = SevenColors.secondaryText(),
                                 fontSize = 15.sp, modifier = Modifier.padding(20.dp))
-                            shown.forEach { ChannelRow(it, null) }
+                            shown.forEach { ChannelRow(it) }
                             Spacer(Modifier.height(8.dp))
                         }
                         Text(stringResource(R.string.open_app), color = SevenColors.accent, fontSize = 15.sp, fontWeight = FontWeight.Medium,

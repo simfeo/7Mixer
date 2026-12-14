@@ -63,6 +63,12 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         Mixer.refresh()
     }
+
+    // The overlay, tile and car screen edit the shown profile, so leave it on the one in use.
+    override fun onStop() {
+        super.onStop()
+        Mixer.select(Mixer.active)
+    }
 }
 
 @Composable
@@ -74,6 +80,7 @@ private fun MainScreen() {
         Text(stringResource(R.string.how_it_works), color = SevenColors.secondaryText(), fontSize = 14.sp,
             modifier = Modifier.padding(horizontal = 24.dp))
         StatusCard()
+        ProfileCard()
         ChannelCards()
 
         Header(R.string.quick_access)

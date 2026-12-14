@@ -21,7 +21,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 
 /**
- * Android Auto: a list of apps with their levels, and a pick-a-level list per app. Car templates
+ * Android Auto: a list of apps with their levels and minus and plus on each row. Car templates
  * have no sliders, and taps on fixed steps are also what a driver can do safely.
  */
 class MixerCarService : CarAppService() {
@@ -61,35 +61,34 @@ class ChannelsScreen(ctx: CarContext) : Screen(ctx) {
                 .setTitle(carContext.getString(R.string.app_name)).setHeaderAction(Action.APP_ICON).build()
         }
         val list = ItemList.Builder()
-        val channels = Mixer.channels
+        // Paused apps left alone are clutter while driving.
+        val channels = Mixer.channels.filter { it.playing || it.controlled || it.key == Mixer.NAV }
         if (channels.isEmpty()) list.setNoItemsMessage(carContext.getString(R.string.nothing_playing))
         channels.forEach { c ->
             val row = Row.Builder().setTitle(c.label)
-                .addText(carContext.getString(if (c.playing) R.string.car_level_playing else R.string.car_level, c.level))
-                .setOnClickListener { screenManager.push(LevelScreen(carContext, c.key)) }
-            (icon(c) ?:if (c.key == Mixer.NAV) CarIcon.APP_ICON else null)?.let { row.setImage(it) }
+                .addText(bar(c.level) + "   " + carContext.getString(if (c.playing) R.string.car_level_playing else R.string.car_level, c.level))
+                .addAction(step(c, -STEP, R.drawable.ic_minus))
+                .addAction(step(c, STEP, R.drawable.ic_plus))
+            (icon(c) ?: if (c.key == Mixer.NAV) CarIcon.APP_ICON else null)?.let { row.setImage(it) }
             list.addItem(row.build())
         }
         @Suppress("DEPRECATION")
         return ListTemplate.Builder().setTitle(carContext.getString(R.string.app_name)).setHeaderAction(Action.APP_ICON)
             .setSingleList(list.build()).build()
     }
+
+    // Icon-only, so the host puts them beside the row instead of as wide buttons under it. A list
+    // that only changes content is a refresh, not a new step, so repeated taps are not capped.
+    private fun step(c: Channel, by: Int, iconRes: Int) = Action.Builder()
+        .setIcon(CarIcon.Builder(IconCompat.createWithResource(carContext, iconRes)).build())
+        .setOnClickListener { Mixer.setLevel(c.key, (c.level + by).coerceIn(0, 100)); invalidate() }
+        .build()
+
+    private companion object { const val STEP = 10 }
 }
 
-class LevelScreen(ctx: CarContext, private val key: String) : Screen(ctx) {
-    override fun onGetTemplate(): Template {
-        val c = Mixer.channels.firstOrNull { it.key == key }
-        val current = Mixer.levels[key] ?: 100
-        val list = ItemList.Builder()
-        STEPS.forEach { list.addItem(Row.Builder().setTitle("$it%").build()) }
-        list.setSelectedIndex(STEPS.indices.minBy { kotlin.math.abs(STEPS[it] - current) })
-        list.setOnSelectedListener { i ->
-            Mixer.setLevel(key, STEPS[i])
-            invalidate()
-        }
-        @Suppress("DEPRECATION")
-        return ListTemplate.Builder().setTitle(c?.label ?: key).setHeaderAction(Action.BACK).setSingleList(list.build()).build()
-    }
-
-    private companion object { val STEPS = intArrayOf(100, 80, 60, 40, 20, 0) }
+/** Ten dots, filled up to the level: the nearest a car template gets to a slider. */
+private fun bar(level: Int): String {
+    val filled = (level + 5) / 10
+    return (0 until 10).joinToString(" ") { if (it < filled) "\u25CF" else "\u25CB" }
 }
