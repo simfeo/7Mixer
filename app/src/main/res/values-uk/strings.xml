@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="how_it_works">Задайте гучність кожного застосунку. Рівні лише приглушують застосунки, тож тримайте гучність телефона чи авто високою й зменшуйте надто гучні застосунки.</string>
+    <string name="navigation_voice">Голос навігації</string>
+
+    <string name="playing_now">Зараз грає</string>
+    <string name="not_playing">Під контролем, не грає</string>
+    <string name="nothing_playing">Зараз нічого не грає. Увімкніть музику чи навігацію, і вона з\'явиться тут.</string>
+    <string name="control">Керувати %1$s</string>
+    <string name="paused">%1$s (пауза)</string>
+
+    <string name="profile">Профіль</string>
+    <string name="profile_speaker">Телефон</string>
+    <string name="profile_headphones">Дріт</string>
+    <string name="profile_bluetooth">Bluetooth</string>
+    <string name="profile_car">Авто</string>
+    <string name="profile_on">Змінювати гучність: %1$s</string>
+    <string name="profile_in_use">Звук зараз іде сюди.</string>
+    <string name="profile_off">7Mixer вимкнено для профілю %1$s.</string>
+    <string name="profile_turn_on">Увімкнути</string>
+    <string name="profile_not_in_use">Зараз не використовується. Зміни подіють, коли звук піде сюди.</string>
+    <string name="open_app">Відкрити 7Mixer</string>
+
+    <string name="update_title">Доступна нова версія</string>
+    <string name="update_text">Вийшов 7Mixer %1$s. У вас %2$s.</string>
+    <string name="update_download">Завантажити</string>
+    <string name="update_later">Пізніше</string>
+
+    <string name="state_connecting">Запуск мікшера...</string>
+    <string name="state_no_shizuku">7Mixer потребує Shizuku, щоб змінювати гучність інших застосунків. Установіть Shizuku з Google Play і запустіть його через Налагодження через Wi-Fi.</string>
+    <string name="state_shizuku_stopped">Shizuku не запущено. Відкрийте його й натисніть Запустити; після кожного перезавантаження це треба повторити.</string>
+    <string name="state_need_permission">Дозвольте 7Mixer використовувати Shizuku.</string>
+    <string name="state_failed">Не вдалося запустити мікшер.</string>
+    <string name="open_shizuku">Відкрити Shizuku</string>
+    <string name="allow">Дозволити</string>
+    <string name="retry">Спробувати ще</string>
+
+    <string name="quick_access">Швидкий доступ</string>
+    <string name="add_tile">Додати звукову панель до Швидких налаштувань</string>
+    <string name="keys_panel">Показувати кнопками гучності</string>
+    <string name="keys_panel_summary">Картка мікшера з\'являється поруч із панеллю гучності, коли ви натискаєте кнопку гучності.</string>
+    <string name="keys_service_description">Дає 7Mixer помічати натискання кнопок гучності, щоб показати картку мікшера. Кнопки змінюють гучність як завжди; більше 7Mixer нічого не читає.</string>
+    <string name="overlay_not_running">Мікшер не запущено. Відкрийте 7Mixer, щоб запустити його.</string>
+    <string name="android_auto_hint">Android Auto: 7Mixer з\'являється в списку застосунків авто. Для застосунків не з Google Play увімкніть Невідомі джерела в налаштуваннях розробника Android Auto.</string>
+
+    <string name="car_not_running">Мікшер не запущено. Запустіть Shizuku на телефоні, коли авто стоїть.</string>
+    <string name="car_level_playing">%1$d%%, грає</string>
+
+    <string name="accent_color">Колір акценту</string>
+    <string name="accent_blue">Синій</string>
+    <string name="accent_pink">Рожевий</string>
+    <string name="accent_teal">Бірюзовий</string>
+    <string name="accent_green">Зелений</string>
+    <string name="accent_orange">Помаранчевий</string>
+    <string name="accent_red">Червоний</string>
+    <string name="accent_purple">Фіолетовий</string>
+    <string name="accent_mono">Моно</string>
+</resources>

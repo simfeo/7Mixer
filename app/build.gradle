@@ -11,8 +11,8 @@ android {
         applicationId "com.idimus.sevenmixer"
         minSdk 29
         targetSdk 36
-        versionCode 1
-        versionName "1.0.0-alpha"
+        versionCode 2
+        versionName "1.0.0"
     }
 
     // Same keystore and Keychain item as 7UI and Sim Music; without them the release build stays unsigned.

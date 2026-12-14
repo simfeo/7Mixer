@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="how_it_works">设置每个应用的音量。音量级别只能调低应用，所以请把手机或车载音量开大，再调低声音太大的应用。</string>
+    <string name="navigation_voice">导航语音</string>
+
+    <string name="playing_now">正在播放</string>
+    <string name="not_playing">已控制，未播放</string>
+    <string name="nothing_playing">当前没有播放任何内容。开始播放音乐或导航后会显示在这里。</string>
+    <string name="control">控制 %1$s</string>
+    <string name="paused">%1$s（已暂停）</string>
+
+    <string name="profile">配置</string>
+    <string name="profile_speaker">手机</string>
+    <string name="profile_headphones">有线</string>
+    <string name="profile_bluetooth">蓝牙</string>
+    <string name="profile_car">汽车</string>
+    <string name="profile_on">在%1$s上调整音量</string>
+    <string name="profile_in_use">当前声音从这里播放。</string>
+    <string name="profile_off">7Mixer 在%1$s上已关闭。</string>
+    <string name="profile_turn_on">开启</string>
+    <string name="profile_not_in_use">当前未使用。声音从这里播放时更改才会生效。</string>
+    <string name="open_app">打开 7Mixer</string>
+
+    <string name="update_title">有新版本</string>
+    <string name="update_text">7Mixer %1$s 已发布。你的版本是 %2$s。</string>
+    <string name="update_download">下载</string>
+    <string name="update_later">以后再说</string>
+
+    <string name="state_connecting">正在启动混音器...</string>
+    <string name="state_no_shizuku">7Mixer 需要 Shizuku 才能更改其他应用的音量。请从 Google Play 安装 Shizuku，并通过无线调试启动它。</string>
+    <string name="state_shizuku_stopped">Shizuku 未运行。打开它并点按“启动”；每次重启后都需要重新操作。</string>
+    <string name="state_need_permission">请允许 7Mixer 使用 Shizuku。</string>
+    <string name="state_failed">混音器无法启动。</string>
+    <string name="open_shizuku">打开 Shizuku</string>
+    <string name="allow">允许</string>
+    <string name="retry">重试</string>
+
+    <string name="quick_access">快捷访问</string>
+    <string name="add_tile">将声音面板添加到快捷设置</string>
+    <string name="keys_panel">按音量键时显示</string>
+    <string name="keys_panel_summary">按下音量键时，混音器卡片会出现在音量面板旁边。</string>
+    <string name="keys_service_description">让 7Mixer 察觉音量键按下，以便显示混音器卡片。按键仍照常调节音量；7Mixer 不读取任何其他内容。</string>
+    <string name="overlay_not_running">混音器未运行。打开 7Mixer 以启动它。</string>
+    <string name="android_auto_hint">Android Auto：7Mixer 会出现在汽车的应用列表中。自行安装的应用需要在 Android Auto 的开发者设置中开启“未知来源”。</string>
+
+    <string name="car_not_running">混音器未运行。请在停车时在手机上启动 Shizuku。</string>
+    <string name="car_level_playing">%1$d%%，正在播放</string>
+
+    <string name="accent_color">强调色</string>
+    <string name="accent_blue">蓝色</string>
+    <string name="accent_pink">粉色</string>
+    <string name="accent_teal">青色</string>
+    <string name="accent_green">绿色</string>
+    <string name="accent_orange">橙色</string>
+    <string name="accent_red">红色</string>
+    <string name="accent_purple">紫色</string>
+    <string name="accent_mono">单色</string>
+</resources>

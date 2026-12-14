@@ -1,6 +1,8 @@
 package com.idimus.sevenmixer
 
+import android.content.Intent
 import android.graphics.drawable.Drawable
+import android.net.Uri
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -26,10 +28,14 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material.icons.rounded.Navigation
 import androidx.compose.material3.Icon
 import androidx.compose.ui.unit.Dp
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -41,6 +47,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
@@ -210,6 +217,26 @@ fun ProfileCard() {
                 colors = SwitchDefaults.colors(checkedTrackColor = SevenColors.accent, checkedThumbColor = SevenColors.onAccent))
         }
     }
+}
+
+@Composable
+fun UpdatePopup() {
+    val context = LocalContext.current
+    var update by remember { mutableStateOf<Update?>(null) }
+    LaunchedEffect(Unit) { update = Updates.check(context) }
+    val u = update ?: return
+    AlertDialog(
+        onDismissRequest = { update = null },
+        title = { Text(stringResource(R.string.update_title)) },
+        text = { Text(stringResource(R.string.update_text, u.version, BuildConfig.VERSION_NAME)) },
+        confirmButton = {
+            TextButton({
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u.url)))
+                update = null
+            }) { Text(stringResource(R.string.update_download), color = SevenColors.accent) }
+        },
+        dismissButton = { TextButton({ update = null }) { Text(stringResource(R.string.update_later), color = SevenColors.accent) } },
+    )
 }
 
 /** Stands in for the sliders where the profile in use is switched off: they would change nothing. */

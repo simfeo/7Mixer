@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="how_it_works">Lege fest, wie laut jede App spielt. Pegel machen Apps nur leiser, also lass die Lautstärke von Handy oder Auto hoch und senke die lauteren Apps.</string>
+    <string name="navigation_voice">Navigationsansage</string>
+
+    <string name="playing_now">Spielt gerade</string>
+    <string name="not_playing">Gesteuert, spielt nicht</string>
+    <string name="nothing_playing">Gerade spielt nichts. Starte Musik oder Navigation, dann erscheint sie hier.</string>
+    <string name="control">%1$s steuern</string>
+    <string name="paused">%1$s (pausiert)</string>
+
+    <string name="profile">Profil</string>
+    <string name="profile_speaker">Handy</string>
+    <string name="profile_headphones">Kabel</string>
+    <string name="profile_bluetooth">Bluetooth</string>
+    <string name="profile_car">Auto</string>
+    <string name="profile_on">Lautstärken ändern: %1$s</string>
+    <string name="profile_in_use">Der Ton spielt gerade hier.</string>
+    <string name="profile_off">7Mixer ist aus für %1$s.</string>
+    <string name="profile_turn_on">Einschalten</string>
+    <string name="profile_not_in_use">Gerade nicht in Gebrauch. Änderungen gelten, sobald hier Ton spielt.</string>
+    <string name="open_app">7Mixer öffnen</string>
+
+    <string name="update_title">Neue Version verfügbar</string>
+    <string name="update_text">7Mixer %1$s ist erschienen. Du hast %2$s.</string>
+    <string name="update_download">Herunterladen</string>
+    <string name="update_later">Später</string>
+
+    <string name="state_connecting">Mixer wird gestartet...</string>
+    <string name="state_no_shizuku">7Mixer braucht Shizuku, um die Lautstärke anderer Apps zu ändern. Installiere Shizuku aus Google Play und starte es über Kabelloses Debugging.</string>
+    <string name="state_shizuku_stopped">Shizuku läuft nicht. Öffne es und tippe auf Start; nach jedem Neustart ist das erneut nötig.</string>
+    <string name="state_need_permission">Erlaube 7Mixer, Shizuku zu nutzen.</string>
+    <string name="state_failed">Der Mixer konnte nicht starten.</string>
+    <string name="open_shizuku">Shizuku öffnen</string>
+    <string name="allow">Erlauben</string>
+    <string name="retry">Erneut versuchen</string>
+
+    <string name="quick_access">Schnellzugriff</string>
+    <string name="add_tile">Soundpanel zu den Schnelleinstellungen hinzufügen</string>
+    <string name="keys_panel">Mit Lautstärketasten anzeigen</string>
+    <string name="keys_panel_summary">Die Mixer-Karte erscheint neben dem Lautstärkeregler, wenn du eine Lautstärketaste drückst.</string>
+    <string name="keys_service_description">Lässt 7Mixer Lautstärketasten erkennen, um die Mixer-Karte zu zeigen. Die Tasten ändern die Lautstärke wie gewohnt; 7Mixer liest sonst nichts.</string>
+    <string name="overlay_not_running">Der Mixer läuft nicht. Öffne 7Mixer, um ihn zu starten.</string>
+    <string name="android_auto_hint">Android Auto: 7Mixer erscheint in der App-Liste des Autos. Selbst installierte Apps brauchen Unbekannte Quellen in den Entwicklereinstellungen von Android Auto.</string>
+
+    <string name="car_not_running">Der Mixer läuft nicht. Starte Shizuku auf dem Handy, wenn das Auto steht.</string>
+    <string name="car_level_playing">%1$d%%, spielt</string>
+
+    <string name="accent_color">Akzentfarbe</string>
+    <string name="accent_blue">Blau</string>
+    <string name="accent_pink">Rosa</string>
+    <string name="accent_teal">Petrol</string>
+    <string name="accent_green">Grün</string>
+    <string name="accent_orange">Orange</string>
+    <string name="accent_red">Rot</string>
+    <string name="accent_purple">Lila</string>
+    <string name="accent_mono">Mono</string>
+</resources>

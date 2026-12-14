@@ -1,10 +1,13 @@
 package com.idimus.sevenmixer
 
+import android.app.LocaleManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.drawable.Drawable
+import android.os.Build
 import android.os.IBinder
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -220,12 +223,19 @@ object Mixer {
             .sortedWith(compareBy({ !it.live }, { !it.playing }, { it.key != NAV }, { it.label.lowercase() }))
     }
 
+    // The Application context keeps the system language; a per-app language from Settings only reaches activities.
+    private fun localized(): Context {
+        if (Build.VERSION.SDK_INT < 33) return app
+        val locales = app.getSystemService(LocaleManager::class.java).applicationLocales
+        if (locales.isEmpty) return app
+        return app.createConfigurationContext(Configuration(app.resources.configuration).apply { setLocales(locales) })
+    }
+
     private fun saved(except: Set<String>) = levels.keys.filter { it !in except }.map { channel(it, false, false) }
 
     private fun channel(key: String, live: Boolean, playing: Boolean): Channel {
-        val (label, icon) = labels.getOrPut(key) {
-            if (key == NAV) app.getString(R.string.navigation_voice) to null
-            else runCatching {
+        val (label, icon) = if (key == NAV) localized().getString(R.string.navigation_voice) to null else labels.getOrPut(key) {
+            runCatching {
                 val info = app.packageManager.getApplicationInfo(key, 0)
                 info.loadLabel(app.packageManager).toString() to info.loadIcon(app.packageManager)
             }.getOrDefault(key to null)

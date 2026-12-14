@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="how_it_works">Elige el volumen de cada app. Los niveles solo bajan las apps, así que deja alto el volumen del móvil o del coche y baja las apps más ruidosas.</string>
+    <string name="navigation_voice">Voz de navegación</string>
+
+    <string name="playing_now">Sonando ahora</string>
+    <string name="not_playing">Controladas, sin sonar</string>
+    <string name="nothing_playing">No suena nada. Pon música o la navegación y aparecerá aquí.</string>
+    <string name="control">Controlar %1$s</string>
+    <string name="paused">%1$s (en pausa)</string>
+
+    <string name="profile">Perfil</string>
+    <string name="profile_speaker">Móvil</string>
+    <string name="profile_headphones">Cable</string>
+    <string name="profile_bluetooth">Bluetooth</string>
+    <string name="profile_car">Coche</string>
+    <string name="profile_on">Cambiar volúmenes en %1$s</string>
+    <string name="profile_in_use">El sonido sale por aquí ahora.</string>
+    <string name="profile_off">7Mixer está desactivado para %1$s.</string>
+    <string name="profile_turn_on">Activar</string>
+    <string name="profile_not_in_use">No se usa ahora. Los cambios se aplican cuando el sonido salga por aquí.</string>
+    <string name="open_app">Abrir 7Mixer</string>
+
+    <string name="update_title">Nueva versión disponible</string>
+    <string name="update_text">Ya está disponible 7Mixer %1$s. Tienes la %2$s.</string>
+    <string name="update_download">Descargar</string>
+    <string name="update_later">Más tarde</string>
+
+    <string name="state_connecting">Iniciando el mezclador...</string>
+    <string name="state_no_shizuku">7Mixer necesita Shizuku para cambiar el volumen de otras apps. Instala Shizuku desde Google Play e inícialo con Depuración inalámbrica.</string>
+    <string name="state_shizuku_stopped">Shizuku no está en marcha. Ábrelo y toca Iniciar; hay que repetirlo tras cada reinicio.</string>
+    <string name="state_need_permission">Permite que 7Mixer use Shizuku.</string>
+    <string name="state_failed">No se pudo iniciar el mezclador.</string>
+    <string name="open_shizuku">Abrir Shizuku</string>
+    <string name="allow">Permitir</string>
+    <string name="retry">Reintentar</string>
+
+    <string name="quick_access">Acceso rápido</string>
+    <string name="add_tile">Añadir el panel de sonido a Ajustes rápidos</string>
+    <string name="keys_panel">Mostrar con las teclas de volumen</string>
+    <string name="keys_panel_summary">La tarjeta del mezclador aparece junto al panel de volumen al pulsar una tecla de volumen.</string>
+    <string name="keys_service_description">Permite a 7Mixer detectar las teclas de volumen para mostrar su tarjeta. Las teclas siguen cambiando el volumen como siempre; 7Mixer no lee nada más.</string>
+    <string name="overlay_not_running">El mezclador no está en marcha. Abre 7Mixer para iniciarlo.</string>
+    <string name="android_auto_hint">Android Auto: 7Mixer aparece en la lista de apps del coche. Las apps instaladas a mano necesitan Orígenes desconocidos activado en los ajustes para desarrolladores de Android Auto.</string>
+
+    <string name="car_not_running">El mezclador no está en marcha. Inicia Shizuku en el móvil con el coche aparcado.</string>
+    <string name="car_level_playing">%1$d%%, sonando</string>
+
+    <string name="accent_color">Color de acento</string>
+    <string name="accent_blue">Azul</string>
+    <string name="accent_pink">Rosa</string>
+    <string name="accent_teal">Verde azulado</string>
+    <string name="accent_green">Verde</string>
+    <string name="accent_orange">Naranja</string>
+    <string name="accent_red">Rojo</string>
+    <string name="accent_purple">Morado</string>
+    <string name="accent_mono">Mono</string>
+</resources>

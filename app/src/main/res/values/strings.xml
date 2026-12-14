@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">7Mixer</string>
+    <string name="app_name" translatable="false">7Mixer</string>
     <string name="how_it_works">Set how loud each app plays. Levels only turn apps down, so keep the phone or car volume up and lower the louder apps.</string>
     <string name="navigation_voice">Navigation voice</string>
 
@@ -19,6 +19,11 @@
     <string name="profile_in_use">Sound plays here now.</string>
     <string name="profile_off">7Mixer is off for %1$s.</string>
     <string name="profile_turn_on">Turn on</string>
+
+    <string name="update_title">New version available</string>
+    <string name="update_text">7Mixer %1$s is out. You have %2$s.</string>
+    <string name="update_download">Download</string>
+    <string name="update_later">Later</string>
     <string name="profile_not_in_use">Not in use now. Changes apply when sound plays here.</string>
     <string name="open_app">Open 7Mixer</string>
 
@@ -40,7 +45,7 @@
     <string name="android_auto_hint">Android Auto: 7Mixer appears in the car\'s app list. Sideloaded apps need Unknown sources turned on in Android Auto\'s developer settings.</string>
 
     <string name="car_not_running">The mixer is not running. Start Shizuku on the phone when the car is parked.</string>
-    <string name="car_level">%1$d%%</string>
+    <string name="car_level" translatable="false">%1$d%%</string>
     <string name="car_level_playing">%1$d%%, playing</string>
 
     <string name="accent_color">Accent color</string>

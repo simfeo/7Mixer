@@ -74,6 +74,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun MainScreen() {
     PollWhileVisible()
+    UpdatePopup()
     Column(Modifier.fillMaxSize().background(SevenColors.canvas()).systemBarsPadding().verticalScroll(rememberScrollState())) {
         Text(stringResource(R.string.app_name), fontSize = 28.sp, fontWeight = FontWeight.Medium, color = SevenColors.text(),
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 8.dp))

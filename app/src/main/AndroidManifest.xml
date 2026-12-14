@@ -3,6 +3,8 @@
 
     <!-- Turns the uids of playing apps into names and icons. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- Only to ask GitHub whether a newer release exists. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:name=".App"
