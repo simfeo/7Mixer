@@ -12,13 +12,39 @@ android {
         minSdk 29
         targetSdk 36
         versionCode 1
-        versionName "0.1.0"
+        versionName "1.0.0-alpha"
+    }
+
+    // Same keystore and Keychain item as 7UI and Sim Music; without them the release build stays unsigned.
+    def keystorePath = findProperty('SEVENUI_KEYSTORE')
+    def keyAliasProp = findProperty('SEVENUI_KEY_ALIAS')
+    def keychainPassword = {
+        try {
+            def p = ['security', 'find-generic-password', '-s', '7ui-release-key', '-w'].execute()
+            def out = p.text.trim()
+            p.waitFor() == 0 ? out : null
+        } catch (Exception ignored) { null }
+    }
+    signingConfigs {
+        release {
+            if (keystorePath && keyAliasProp) {
+                def pw = keychainPassword()
+                if (pw) {
+                    storeFile file(keystorePath)
+                    storePassword pw
+                    keyAlias keyAliasProp
+                    keyPassword pw
+                }
+            }
+        }
     }
 
     buildTypes {
         release {
-            // The engine reaches hidden framework classes by name, so shrinking would break it.
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingConfigs.release.storeFile) signingConfig signingConfigs.release
         }
     }
 
