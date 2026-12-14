@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">7Mixer</string>
+    <string name="how_it_works">Set how loud each app plays. Levels only turn apps down, so keep the phone or car volume up and lower the louder apps.</string>
+    <string name="navigation_voice">Navigation voice</string>
+
+    <string name="playing_now">Playing now</string>
+    <string name="not_playing">Saved, not playing</string>
+    <string name="nothing_playing">Nothing is playing. Start music or navigation and it appears here.</string>
+    <string name="forget">Forget</string>
+    <string name="open_app">Open 7Mixer</string>
+
+    <string name="state_connecting">Starting the mixer...</string>
+    <string name="state_no_shizuku">7Mixer needs Shizuku to change other apps\' volume. Install Shizuku from Google Play and start it with Wireless debugging.</string>
+    <string name="state_shizuku_stopped">Shizuku is not running. Open it and tap Start; after a reboot this is needed again.</string>
+    <string name="state_need_permission">Allow 7Mixer to use Shizuku.</string>
+    <string name="state_failed">The mixer could not start.</string>
+    <string name="open_shizuku">Open Shizuku</string>
+    <string name="allow">Allow</string>
+    <string name="retry">Try again</string>
+
+    <string name="quick_access">Quick access</string>
+    <string name="add_tile">Add the sound panel to Quick Settings</string>
+    <string name="keys_panel">Show with volume keys</string>
+    <string name="keys_panel_summary">The mixer card appears next to the volume panel when you press a volume key.</string>
+    <string name="keys_service_description">Lets 7Mixer notice volume key presses to show its mixer card. Keys still change the volume as usual; 7Mixer reads nothing else.</string>
+    <string name="overlay_not_running">The mixer is not running. Open 7Mixer to start it.</string>
+    <string name="android_auto_hint">Android Auto: 7Mixer appears in the car\'s app list. Sideloaded apps need Unknown sources turned on in Android Auto\'s developer settings.</string>
+
+    <string name="car_not_running">The mixer is not running. Start Shizuku on the phone when the car is parked.</string>
+    <string name="car_level">%1$d%%</string>
+    <string name="car_level_playing">%1$d%%, playing</string>
+
+    <string name="accent_color">Accent color</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_pink">Pink</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_green">Green</string>
+    <string name="accent_orange">Orange</string>
+    <string name="accent_red">Red</string>
+    <string name="accent_purple">Purple</string>
+    <string name="accent_mono">Mono</string>
+</resources>
