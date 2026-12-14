@@ -9,7 +9,6 @@ levels hold after phone calls, reconnects and app restarts, so you set them once
 <p>
   <img src="docs/screenshots/phone-main.png" width="240" alt="Main screen with profiles and app sliders">
   <img src="docs/screenshots/phone-overlay.png" width="240" alt="Sliders next to the volume panel">
-  <img src="docs/screenshots/phone-panel.png" width="240" alt="Sound panel from Quick Settings">
 </p>
 <p>
   <img src="docs/screenshots/car.png" width="480" alt="7Mixer on the Android Auto screen">
