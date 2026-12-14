@@ -50,3 +50,7 @@ adb shell 'CLASSPATH=$(pm path com.idimus.sevenmixer | cut -d: -f2) app_process 
 ```
 
 `adb shell dumpsys media.audio_flinger` then shows the applied level in the `VS dB` column of the track.
+
+## License
+
+PolyForm Noncommercial 1.0.0, see [LICENSE.md](LICENSE.md). Free for personal and other noncommercial use; commercial use needs separate permission.
